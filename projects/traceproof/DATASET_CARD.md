@@ -17,6 +17,8 @@ TraceProof turns a tool-use trace into a compact, structured receipt. Each claim
 
 ## Model and writeup
 
+This dataset belongs to the WhiteCircle Halo competition; the adapter trained on it was trained with Halo.
+
 Writeup with the base-vs-adapter table: [`harishkotra/traceproof`](https://huggingface.co/spaces/harishkotra/traceproof). On the 80 held-out traces the base model scores 0.001 and the adapter 1.000.
 
 ## Dataset contents
