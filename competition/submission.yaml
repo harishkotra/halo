@@ -91,7 +91,7 @@ optimization:
   dataset: ""
   subset: ""
   dataset_reason: ""
-  post: ""          # Optional: address of your post on X (https://x.com/<you>/status/<number>) about your
+  post: ""
                     # optimization, with a link to your writeup. Recommended for your final submission.
 
 # ------------------------------------------------------------------------------------------------------------
@@ -106,7 +106,7 @@ finetune:
   generated_with: []    # models that generated the data, each as "<service>: <model>"
   eval_command: "python projects/traceproof/eval/evaluate.py --model <MODEL_ID> --out /tmp/traceproof-score.json"
   eval_data: "harishkotra/traceproof-eval"
-  post: ""
+  post: "https://x.com/HarishKotra/status/2132149770714267679"
 
 # ------------------------------------------------------------------------------------------------------------
 # 6. Best-use tracks                                                               (anything in partner_tracks)

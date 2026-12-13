@@ -12,6 +12,7 @@ update this file in the same commit as the manifest, and state no number here th
 - Best-use tracks: modal
 - Team lead: @harishkotra
 - Branch of the public fork that holds the final code: work
+- Post on X: https://x.com/HarishKotra/status/2132149770714267679
 
 ## What changed and why
 
