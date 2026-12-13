@@ -47,6 +47,10 @@ python projects/traceproof/eval/evaluate.py --model harishkotra/traceproof-qwen3
 - PEFT/LoRA for the adapter.
 - Nothing else: the corpus, the schema, the scorer and the demo are mine. No third-party benchmark code, no model-generated labels.
 
+## Agent session
+
+The session that produced this work is archived at `https://huggingface.co/datasets/harishkotra/traceproof-trajectories`: 1,222 messages, every tool call and result in order, 745 KB compressed. It was scanned for credentials and phone numbers before upload; nothing matched, and the builder that produced it is `projects/traceproof/scripts/build_trajectories.py`.
+
 ## Limits
 
 The corpus is synthetic and templated, so real traces with unfamiliar event kinds are out of distribution. The key set is small and fixed. The benchmark is saturated: the reference receipts score 1.0 by construction and so does the adapter, so this eval can no longer separate a good adapter from a better one. Training loss falls to 1.6e-4 in three epochs, the signature of a narrow task, and the adapter should not be assumed to transfer to a new schema without retraining. A correct receipt says what the trace shows, not that the run was correct or safe. Measured only on Qwen3-4B-Instruct-2507 and H100.

@@ -107,6 +107,8 @@ The eval set is fetched from `harishkotra/traceproof-eval` by default; the adapt
 
 - Dataset: [`harishkotra/traceproof-traces`](https://huggingface.co/datasets/harishkotra/traceproof-traces) (train split, SFT conversations)
 - Eval set: [`harishkotra/traceproof-eval`](https://huggingface.co/datasets/harishkotra/traceproof-eval) (80 traces, full columns)
+- Writeup: [`harishkotra/traceproof`](https://huggingface.co/spaces/harishkotra/traceproof) · demo of 80 real base-vs-adapter generations: [demo.html](https://harishkotra-traceproof.static.hf.space/demo.html)
+- Agent session archive: [`harishkotra/traceproof-trajectories`](https://huggingface.co/datasets/harishkotra/traceproof-trajectories)
 - Code, generator, scorer and demo: public fork of `whitecircle/halo`, `projects/traceproof/`
 
 Built By Harish Kotra → https://harishkotra.me
