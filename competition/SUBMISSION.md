@@ -33,7 +33,7 @@ I fine-tuned Qwen3-4B-Instruct-2507 with Halo SFT so it turns the tool trace of 
 halo launch sft projects/traceproof/configs/traceproof-sft.yaml -n 1 -- --output_dir=/outputs/traceproof-sft --push_to_hub=false --report_to=none
 ```
 
-One H100, about 8 minutes end to end (62 seconds of training after model and data download). Scoring either side:
+One H100, about 8 minutes end to end (62 seconds of training after model and data download). This exact line was also run once with no Hub token and no cache on the machine: the model and the dataset downloaded anonymously from the Hub, training finished in 74 seconds, exit code 0, and the adapter landed in `/outputs/traceproof-sft/checkpoint-33`. Scoring either side:
 
 ```bash
 python projects/traceproof/eval/evaluate.py --model Qwen/Qwen3-4B-Instruct-2507 --out /tmp/base.json

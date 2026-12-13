@@ -85,7 +85,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="callout">The scorer reaches 1.0 on this data by construction: the reference receipts score 1.0. So 80/80 means "as good as the reference on this benchmark", not "solved trace understanding". The benchmark is now saturated and the next version needs harder traces.</div>
 
 <h2>Reproduce it</h2>
-<p>The training line below is the one in <code>competition/submission.yaml</code>. It runs on the public Halo image from a clean checkout, with no Hub token: the model and the dataset are public, and nothing is pushed anywhere.</p>
+<p>The training line below is the one in <code>competition/submission.yaml</code>. It runs on the public Halo image from a clean checkout, with no Hub token: the model and the dataset are public, and nothing is pushed anywhere. I ran this exact line once on a machine with no token and no cache, and it finished: 74 seconds of training, exit code 0, checkpoint written.</p>
 <pre><code>halo launch sft projects/traceproof/configs/traceproof-sft.yaml -n 1 -- \
   --output_dir=/outputs/traceproof-sft --push_to_hub=false --report_to=none</code></pre>
 <p>One command, the same one for the base model and for the adapter, scores either side. The eval set is fetched from the Hub, and an adapter is recognised by its <code>adapter_config.json</code>:</p>
