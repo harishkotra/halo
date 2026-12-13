@@ -1,0 +1,43 @@
+---
+license: cc-by-4.0
+task_categories:
+- text-generation
+language:
+- en
+tags:
+- whitecircle-halo-competition
+- traceproof
+- agent-traces
+pretty_name: TraceProof
+---
+
+# TraceProof: cited receipts for agent runs
+
+TraceProof turns a tool-use trace into a compact, structured receipt. Each claim names the evidence event IDs supporting it. Unsupported fields should be omitted instead of guessed.
+
+## Competition
+
+This dataset and its model are submitted to the **White Circle Halo Competition** on `ft-hf`.
+
+## Dataset contents
+
+- `train.jsonl`: 240 SFT conversations (`messages`) derived from sandbox executions. Train seeds start at 1000.
+- Held-out eval traces live in [`harishkotra/traceproof-eval`](https://huggingface.co/datasets/harishkotra/traceproof-eval) (`eval.jsonl`, 80 traces, seeds from 9000, no overlap with train seeds). They keep the full `events`/`facts`/`receipt` columns and are published so every score can be reproduced.
+
+The scenarios execute in temporary local sandboxes and record file operations, test output, HTTP status and Git state. The scenarios are hand-authored templates, not collected real-user agent logs. Do not treat this dataset as representative of every agent framework.
+
+## Schema
+
+The assistant returns exactly one JSON object with a `claims` array. Each claim has `key`, `value`, and `evidence` (event IDs). Unknown keys, invalid values, unsupported claims, and citations to missing events are scored as errors.
+
+## Intended use and limits
+
+Designed for research on extracting auditable summaries from tool traces. It does not prove an agent behaved safely, and should not replace independent trace review. The benchmark measures only trace facts in its defined schema. Synthetic, sandboxed scenarios do not cover the breadth of production traces; scores should not be generalized beyond this task.
+
+## Training
+
+Generated with `projects/traceproof/build_corpus.py`, converted by `prepare_dataset.py`, and fine-tuned from `Qwen/Qwen3-4B-Instruct-2507` with Halo SFT + LoRA (r=64/alpha=128) on one H100 via Modal, 3 epochs, 90 optimizer steps, 62 s of training. Adapter: [`harishkotra/traceproof-qwen3-4b-lora`](https://huggingface.co/harishkotra/traceproof-qwen3-4b-lora).
+
+## License
+
+CC-BY-4.0 for the generated dataset and accompanying task code. The base model remains subject to its own license.

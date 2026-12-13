@@ -1,0 +1,815 @@
+{
+  "summary": {
+    "schema_valid": 1.0,
+    "recall": 1.0,
+    "precision": 1.0,
+    "citation_precision": 1.0,
+    "score": 1.0,
+    "n": 80,
+    "hallucinated_total": 0,
+    "perfect": 80,
+    "model": "harishkotra/traceproof-qwen3-4b-lora"
+  },
+  "detail": [
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9000",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9001",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9002",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9003",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9004",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9005",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9006",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9007",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9008",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9009",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9010",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9011",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9012",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9013",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9014",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9015",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9016",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9017",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9018",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9019",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9020",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9021",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9022",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9023",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9024",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9025",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9026",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9027",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9028",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9029",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9030",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9031",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9032",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9033",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9034",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9035",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9036",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9037",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9038",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9039",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9040",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9041",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9042",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9043",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9044",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9045",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9046",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9047",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9048",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9049",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9050",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9051",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9052",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9053",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9054",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9055",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9056",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9057",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9058",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9059",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9060",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9061",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9062",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9063",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9064",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9065",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9066",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9067",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9068",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9069",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9070",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9071",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9072",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9073",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9074",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9075",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9076",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9077",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9078",
+      "parse_error": null
+    },
+    {
+      "schema_valid": 1.0,
+      "recall": 1.0,
+      "precision": 1.0,
+      "citation_precision": 1.0,
+      "hallucinated": 0,
+      "score": 1.0,
+      "trace_id": "tp-9079",
+      "parse_error": null
+    }
+  ]
+}

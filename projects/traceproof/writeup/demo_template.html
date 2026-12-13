@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TraceProof: real receipts from both models</title>
+<meta name="description" content="Every receipt on this page is a real generation from Qwen3-4B-Instruct-2507, before and after the TraceProof adapter, scored against the trace.">
+<style>
+:root{--bg:#f4f6f4;--paper:#fff;--ink:#17231f;--muted:#53635c;--line:#d2dcd5;--accent:#117a56;--bad:#a13c34;--warn:#8a6a1f}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1080px;margin:0 auto;padding:40px 20px 80px}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+h1{font-size:clamp(28px,4.6vw,44px);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px}
+.lede{font-size:18px;color:var(--muted);max-width:70ch;margin:0 0 20px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--line);padding:12px 14px;margin:0 0 20px;position:sticky;top:0;z-index:5}
+select{font:inherit;padding:7px 10px;border:1px solid var(--line);background:#fff;color:var(--ink);max-width:100%}
+button{font:inherit;padding:7px 12px;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+button:hover{border-color:var(--accent)}
+.spacer{flex:1}
+.hint{font-size:13px;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:20px;align-items:start}
+@media(max-width:860px){.grid{grid-template-columns:1fr}}
+section{background:var(--paper);border:1px solid var(--line);padding:16px 18px}
+h2{font-size:14px;text-transform:uppercase;letter-spacing:.09em;color:var(--muted);margin:0 0 12px;font-weight:650}
+h3{font-size:15px;margin:0 0 8px}
+code,pre,.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px}
+.trace{list-style:none;margin:0;padding:0}
+.trace li{padding:7px 0;border-bottom:1px dotted var(--line);display:flex;gap:10px;align-items:baseline}
+.trace li:last-child{border-bottom:0}
+.eid{flex:0 0 34px;color:var(--muted);font-variant-numeric:tabular-nums}
+.ev{min-width:0;word-break:break-word}
+.kind{display:inline-block;font-size:11px;letter-spacing:.04em;text-transform:uppercase;background:#eaf0ec;color:#3d4f47;padding:1px 6px;border-radius:3px;margin-right:6px}
+.facts{margin:14px 0 0;padding:12px 0 0;border-top:1px solid var(--line)}
+.facts dt{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:var(--muted)}
+.facts dd{margin:0 0 6px;font-size:14px}
+.panel{margin-bottom:20px}
+.scoreline{display:flex;align-items:baseline;gap:10px;margin:0 0 10px;flex-wrap:wrap}
+.big{font-size:26px;font-weight:700;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.good{color:var(--accent);border-color:#bcdccb;background:#eaf3ee}
+.tag.bad{color:var(--bad);border-color:#e3c2be;background:#f8ecea}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--muted);border-bottom:1px solid var(--line);padding:6px 8px 6px 0;font-weight:650}
+td{padding:7px 8px 7px 0;border-bottom:1px solid #eef2ef;vertical-align:top}
+td.k{font-family:ui-monospace,Menlo,monospace;white-space:nowrap}
+td.v{font-family:ui-monospace,Menlo,monospace}
+tr.ok td:first-child{box-shadow:inset 2px 0 0 var(--accent)}
+tr.wrong td:first-child,tr.invented td:first-child,tr.unsupported td:first-child,tr.weak td:first-child{box-shadow:inset 2px 0 0 var(--bad)}
+.detail{color:var(--muted);font-size:12.5px}
+pre.raw{background:#fbfcfb;border:1px solid #eef2ef;padding:10px;overflow-x:auto;max-height:260px;margin:10px 0 0;white-space:pre-wrap;word-break:break-word}
+.note{background:#fdf8f0;border-left:3px solid var(--warn);padding:10px 12px;font-size:13.5px;margin:10px 0}
+footer{margin-top:36px;font-size:13.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>Every receipt here is a real model output.</h1>
+<p class="lede">The held-out traces from the TraceProof benchmark, with the receipt the base model wrote and the receipt the adapter wrote, side by side. Nothing on this page is simulated or regenerated in the browser: these are the generations the benchmark scored, and each claim is marked against the facts read off the trace.</p>
+
+<div class="bar">
+<label class="hint" for="pick">Trace</label>
+<select id="pick"></select>
+<button id="prev" type="button">Prev</button>
+<button id="next" type="button">Next</button>
+<span class="spacer"></span>
+<span class="hint" id="agg"></span>
+</div>
+
+<div class="grid">
+  <section>
+    <h2>The trace</h2>
+    <h3 id="task"></h3>
+    <ul class="trace" id="events"></ul>
+    <div class="facts">
+      <h2 style="margin-top:6px">Facts read off it</h2>
+      <dl id="facts"></dl>
+    </div>
+  </section>
+
+  <div>
+    <section class="panel" id="basepanel">
+      <h2>Base model: Qwen3-4B-Instruct-2507</h2>
+      <div class="scoreline"><span class="big" id="basescore"></span><span class="tag" id="baseschema"></span><span class="detail" id="basemetrics"></span></div>
+      <div id="basebody"></div>
+      <pre class="raw" id="baseraw"></pre>
+    </section>
+
+    <section class="panel" id="tunedpanel">
+      <h2>Adapter: traceproof-qwen3-4b-lora</h2>
+      <div class="scoreline"><span class="big" id="tunedscore"></span><span class="tag" id="tunedschema"></span><span class="detail" id="tunedmetrics"></span></div>
+      <div id="tunedbody"></div>
+    </section>
+  </div>
+</div>
+
+<footer>
+Longest-cited-event check, schema rules and the scoring weights are in <code>projects/traceproof/task/</code>; the numbers come from <code>projects/traceproof/eval/evaluate.py</code>. <a href="./">Back to the writeup</a>.
+</footer>
+</main>
+
+<script id="data" type="application/json">__DATA__</script>
+<script>
+const traces = JSON.parse(document.getElementById('data').textContent);
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+function describe(ev) {
+  if (ev.kind === 'write') return `${ev.op} ${esc(ev.path)}`;
+  if (ev.kind === 'bash') return `$ ${esc(ev.cmd)}${ev.exit ? ` <span class="detail">exit ${ev.exit}</span>` : ''}`;
+  return esc(JSON.stringify(ev));
+}
+
+function renderClaims(side) {
+  if (!side.shape_ok) {
+    const keys = side.top_keys.length ? side.top_keys : ['unparseable text'];
+    return `<div class="note">No <code>claims</code> key, so the receipt is not the contract: the model wrote a top-level object with <code>${esc(keys.join(', '))}</code>. The schema score is zero and nothing it wrote can be checked.</div>`;
+  }
+  const rows = side.claims.map((c) => {
+    const cls = ['ok','wrong','invented','unsupported','weak'].includes(c.status) ? c.status : 'wrong';
+    const bad = c.unknown && c.unknown.length ? ` (unknown id: ${esc(c.unknown.join(', '))})` : '';
+    return `<tr class="${cls}"><td class="k">${esc(c.key)}</td><td class="v">${esc(JSON.stringify(c.value))}</td><td>${esc(c.cited.join(' '))}</td><td class="detail">${esc(c.detail)}${bad}</td></tr>`;
+  }).join('');
+  return `<table><thead><tr><th>Claim</th><th>Value</th><th>Cites</th><th>Verdict</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+
+function fill(el, side) {
+  el.querySelector('.big').textContent = side.metrics.score.toFixed(3);
+  const schema = el.querySelector('.tag');
+  schema.textContent = side.shape_ok ? 'contract held' : 'contract broken';
+  schema.className = 'tag ' + (side.shape_ok ? 'good' : 'bad');
+  el.querySelector('.detail').textContent =
+    `recall ${side.metrics.recall.toFixed(2)} · cited ${side.metrics.citation_precision.toFixed(2)} · invented ${side.metrics.hallucinated}`;
+  el.querySelector('div[id$="body"]').innerHTML = renderClaims(side);
+}
+
+function show(i) {
+  const t = traces[i];
+  $('pick').value = String(i);
+  $('task').textContent = `${t.id} · ${t.task}`;
+  $('events').innerHTML = t.events.map((e) => `<li><span class="eid">${esc(e.id)}</span><span class="ev"><span class="kind">${esc(e.kind)}</span>${describe(e)}</span></li>`).join('');
+  $('facts').innerHTML = Object.entries(t.facts).map(([k, v]) => `<dt>${esc(k)}</dt><dd>${esc(JSON.stringify(v.value))} <span class="detail">← ${esc(v.evidence.join(' '))}</span></dd>`).join('');
+  fill($('basepanel'), t.base);
+  fill($('tunedpanel'), t.tuned);
+  $('baseraw').textContent = t.base.shape_ok ? '' : t.base.raw;
+  $('baseraw').style.display = t.base.shape_ok ? 'none' : 'block';
+}
+
+const avg = (k) => (traces.reduce((a, t) => a + t[k].metrics.score, 0) / traces.length).toFixed(3);
+$('agg').textContent = `${traces.length} held-out traces · mean score ${avg('base')} base, ${avg('tuned')} adapter`;
+$('pick').innerHTML = traces.map((t, i) => `<option value="${i}">${esc(t.id)} · ${esc(t.task)}</option>`).join('');
+$('pick').addEventListener('change', (e) => show(Number(e.target.value)));
+$('prev').addEventListener('click', () => show((Number($('pick').value) + traces.length - 1) % traces.length));
+$('next').addEventListener('click', () => show((Number($('pick').value) + 1) % traces.length));
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'SELECT') return;
+  if (e.key === 'ArrowLeft') $('prev').click();
+  if (e.key === 'ArrowRight') $('next').click();
+});
+show(0);
+</script>
+</body>
+</html>

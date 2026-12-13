@@ -1,0 +1,60 @@
+# TraceProof — SFT of Qwen3-4B-Instruct to write evidence-cited run receipts.
+# Base frozen, LoRA adapters. Peaks around 25 GiB at batch 4; use
+#   --per_device_train_batch_size=1 --gradient_accumulation_steps=16
+# on a 24 GB card (same 16 packed rows per optimizer step).
+#
+# Launch on HF Jobs (see projects/traceproof/README.md):
+#   hf jobs run --flavor h200 -s HF_TOKEN public.ecr.aws/whitecircle/halo:hopper-1.3.0 \
+#     halo launch sft /configs/traceproof-sft.yaml -n 1 --max_steps=-1
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+
+# --- Dataset ---
+dataset:
+- harishkotra/traceproof-traces@train
+conversation_field: messages
+assistant_message_template: "<|im_start|>assistant\n"
+test_size: 0.02
+
+# --- LoRA ---
+use_peft: true
+lora_r: 64
+lora_alpha: 128
+lora_target_modules:
+- q_proj
+- k_proj
+- v_proj
+- o_proj
+- gate_proj
+- up_proj
+- down_proj
+
+# --- Training ---
+per_device_train_batch_size: 2
+per_device_eval_batch_size: 2
+num_train_epochs: 3.0
+gradient_accumulation_steps: 4
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+learning_rate: 1.0e-04
+lr_scheduler_type: cosine
+warmup_steps: 10
+
+# --- Sequence Length & Packing ---
+max_length: 2048
+packing: true
+
+# --- Output ---
+output_dir: /outputs/traceproof-sft
+eval_strategy: "no"
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: none
+
+# --- Data ---
+dataloader_num_workers: 4
