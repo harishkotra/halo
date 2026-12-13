@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TraceProof: receipts you can check</title>
-<meta name="description" content="A 4B model that turns an agent's tool trace into a structured receipt where every claim cites the event that supports it. Built with Halo SFT on Modal for the Halo Competition.">
+<meta name="description" content="A 4B model that turns an agent's tool trace into a structured receipt where every claim cites the event that supports it. Fine-tuned with Halo SFT on one H100, scored on 80 held-out traces against the base model.">
 <style>
 :root{--bg:#f4f6f4;--paper:#fff;--ink:#17231f;--muted:#53635c;--line:#d2dcd5;--accent:#117a56;--bad:#a13c34}
 *{box-sizing:border-box}
@@ -43,7 +43,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <header>
 <h1>Receipts you can check.</h1>
 <p class="lede">An agent says it wrote three files, ran the tests and committed. TraceProof turns its tool trace into a receipt where every claim carries the event ID that proves it, and drops the claims the trace cannot back.</p>
-<div class="meta"><span>Harish Kotra</span><span>Halo Competition</span><span>track <code>ft-hf</code></span><span>December 2026</span></div>
+<div class="meta"><span>Harish Kotra</span><span>4B parameters</span><span>one H100</span><span>December 2026</span></div>
 </header>
 
 <h2>The problem</h2>
@@ -85,7 +85,7 @@ footer{margin-top:64px;padding-top:20px;border-top:1px solid var(--line);font-si
 <div class="callout">The scorer reaches 1.0 on this data by construction: the reference receipts score 1.0. So 80/80 means "as good as the reference on this benchmark", not "solved trace understanding". The benchmark is now saturated and the next version needs harder traces.</div>
 
 <h2>Reproduce it</h2>
-<p>The training line below is the one in <code>competition/submission.yaml</code>. It runs on the public Halo image from a clean checkout, with no Hub token: the model and the dataset are public, and nothing is pushed anywhere. I ran this exact line once on a machine with no token and no cache, and it finished: 74 seconds of training, exit code 0, checkpoint written.</p>
+<p>This is the line the adapter was trained with. It runs on the public Halo image from a clean checkout, with no Hub token: the model and the dataset are public, and nothing is pushed anywhere. I ran this exact line once on a machine with no token and no cache, and it finished: 74 seconds of training, exit code 0, checkpoint written.</p>
 <pre><code>halo launch sft projects/traceproof/configs/traceproof-sft.yaml -n 1 -- \
   --output_dir=/outputs/traceproof-sft --push_to_hub=false --report_to=none</code></pre>
 <p>One command, the same one for the base model and for the adapter, scores either side. The eval set is fetched from the Hub, and an adapter is recognised by its <code>adapter_config.json</code>:</p>
@@ -95,7 +95,7 @@ python projects/traceproof/eval/evaluate.py --model harishkotra/traceproof-qwen3
 
 <h2>Platforms used</h2>
 <ul>
-<li><strong>Modal: every GPU second.</strong> Both halves of the work ran as Modal functions on one H100 in the Halo <code>hopper-1.3.0</code> image: SFT (LoRA r=64, 3 epochs, 240 traces, 62 seconds of training, about 8 minutes wall clock including the model download) and the base-versus-adapter evaluation (four runs, about 4 minutes each, because the model and the eval set are already on the volume). The volume keeps the Hugging Face cache between runs, and the Hub token lives in a Modal secret so it never touches the repository. Why Modal: the task needs a GPU for seconds at a time, and a function call with an image that already matches the judges' image is a smaller commitment than provisioning a box.</li>
+<li><strong>Modal: every GPU second.</strong> Both halves of the work ran as Modal functions on one H100 in the Halo <code>hopper-1.3.0</code> image: SFT (LoRA r=64, 3 epochs, 240 traces, 62 seconds of training, about 8 minutes wall clock including the model download) and the base-versus-adapter evaluation (four runs, about 4 minutes each, because the model and the eval set are already on the volume). The volume keeps the Hugging Face cache between runs, and the Hub token lives in a Modal secret so it never touches the repository. Why Modal: the task needs a GPU for seconds at a time, and a function call on an image that already has the trainer is a smaller commitment than provisioning a box.</li>
 <li><strong>Hugging Face Hub</strong>: base model, adapter and both datasets, all public.</li>
 <li><strong>Local</strong>: corpus generation and label derivation from sandbox events, plus every score on this page, which needs no GPU at all once the generations exist.</li>
 </ul>
@@ -119,7 +119,7 @@ python projects/traceproof/eval/evaluate.py --model harishkotra/traceproof-qwen3
 <footer>
 <p>Built By Harish Kotra → <a href="https://harishkotra.me">harishkotra.me</a><br>
 Checkout my other builds → <a href="https://dailybuild.xyz">dailybuild.xyz</a></p>
-<p>Submitted to the Halo Competition, track <code>ft-hf</code>, partner track <code>modal</code>. Training used the Halo <code>hopper-1.3.0</code> image on Modal. Data generated locally, labels derived from sandbox execution.</p>
+<p>Trained with Halo SFT (<code>hopper-1.3.0</code>) on one H100 via Modal. Traces generated locally, reference receipts derived from sandbox execution by rule, never written by a model.</p>
 </footer>
 </main>
 </body>

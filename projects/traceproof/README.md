@@ -9,7 +9,7 @@ The model reads a trace as JSON and returns one object: a list of claims (files 
 - Adapter: https://huggingface.co/harishkotra/traceproof-qwen3-4b-lora
 - Datasets: [train](https://huggingface.co/datasets/harishkotra/traceproof-traces), [eval](https://huggingface.co/datasets/harishkotra/traceproof-eval)
 
-Submitted to the Halo Competition, track `ft-hf`, best-use track `modal`.
+Trained with Halo SFT on one H100 via Modal.
 
 ## Result
 

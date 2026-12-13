@@ -21,7 +21,7 @@ pretty_name: TraceProof Qwen3-4B LoRA
 
 A LoRA adapter trained with **Halo SFT** that turns a raw agent tool trace into a **structured, evidence-cited receipt**: a single JSON object whose every claim names the trace event IDs that support it, and that omits what the trace does not support instead of inventing it.
 
-Submitted to the **White Circle Halo Competition**, track `ft-hf`, best-use track `modal`.
+Trained with Halo SFT on one H100 via Modal.
 
 ## The task
 
