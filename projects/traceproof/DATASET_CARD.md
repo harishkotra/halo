@@ -9,6 +9,11 @@ tags:
 - traceproof
 - agent-traces
 pretty_name: TraceProof
+configs:
+- config_name: default
+  data_files:
+  - split: train
+    path: train_view.parquet
 ---
 
 # TraceProof: cited receipts for agent runs
@@ -23,7 +28,10 @@ Writeup with the base-vs-adapter table: [`harishkotra/traceproof`](https://huggi
 
 ## Dataset contents
 
-- `train.jsonl`: 240 SFT conversations (`messages`) derived from sandbox executions. Train seeds start at 1000.
+- `train.jsonl`: 240 SFT conversations (`messages`) derived from sandbox executions. Train seeds start at 1000. This is the file the trainer reads.
+- `train_view.parquet`: the same 240 rows with the fields spread into columns (`trace_id`, `seed`, `n_events`, `n_claims`, `claim_keys`, `receipt`, `prompt`, `messages`) so the dataset viewer is readable.
+
+The viewer previews only the first characters of a row. In `train.jsonl` that is the shared 1,367-character system prompt, which is byte-identical in all 240 rows, so the raw preview looks like 240 copies of one line. The rows differ from the user turn onward: `trace_id`, seed, event log, and receipt are distinct in every row. The parquet config exists to make that visible.
 - Held-out eval traces live in [`harishkotra/traceproof-eval`](https://huggingface.co/datasets/harishkotra/traceproof-eval) (`eval.jsonl`, 80 traces, seeds from 9000, no overlap with train seeds). They keep the full `events`/`facts`/`receipt` columns and are published so every score can be reproduced.
 
 The scenarios execute in temporary local sandboxes and record file operations, test output, HTTP status and Git state. The scenarios are hand-authored templates, not collected real-user agent logs. Do not treat this dataset as representative of every agent framework.
